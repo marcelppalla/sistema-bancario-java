@@ -37,6 +37,11 @@ public abstract class Conta{
         return 0;
     }
 
+    @Override
+    public String toString(){
+        return "ID: "+id+"\nTitular: "+titular+"\nSaldo: "+saldo;
+    }
+
     public boolean valorValido(float valor){
         if (valor<=0){
             System.err.println("Valor negativo inválido!");
@@ -45,21 +50,25 @@ public abstract class Conta{
         return true;
     }
 
-    public void depositar(int valor){
+    public boolean depositar(int valor){
         if (valorValido(valor)){
             saldo+=valor;
             System.out.println("Depósito realizado!");
+            return true;
         }
+        return false;
     }
 
-    public void sacar(int valor){
+    public boolean sacar(int valor){
         if (valorValido(valor)){
             if (valor>saldo+getLimite())
                 System.err.println("Saldo insuficiente!");
             else {
                 saldo-=valor;
                 System.out.println("Saque realizado!");
+                return true;
             }
         }
+        return false;
     }
 }
