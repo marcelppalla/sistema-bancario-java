@@ -22,7 +22,6 @@ public class Banco {
             if ((contaOrigem!=null)  && (contaDestino!=null))
                 if(contaOrigem.sacar(valor)){
                     contaDestino.depositar(valor);
-                    System.out.printf("Transferência de %.2f reais realizada para %s com sucesso!\n",valor,contaDestino.getTitular());
                     return true;
                 }
             }
