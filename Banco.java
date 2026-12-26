@@ -1,17 +1,31 @@
 import java.util.*;
 
 public class Banco {
-    ArrayList<Conta> contas = new ArrayList<>();
+    private ArrayList<Conta> contas = new ArrayList<>();
 
     public void addConta(Conta conta){
         contas.add(conta);
     }
 
-    public boolean buscarConta(int id){
-        if((id-1)<=contas.size()){
-            contas.get(id-1).toString();
-            return true;
+    public Conta buscarConta(int id){
+        for (Conta conta:contas){
+            if (conta.getId()==id)
+                return conta;
         }
+        return null;
+    }
+
+    public boolean transferir(int origem,int destino,float valor){
+        if (origem!=destino){
+            Conta contaOrigem=buscarConta(origem);
+            Conta contaDestino=buscarConta(destino);
+            if ((contaOrigem!=null)  && (contaDestino!=null))
+                if(contaOrigem.sacar(valor)){
+                    contaDestino.depositar(valor);
+                    System.out.printf("Transferência de %.2f reais realizada para %s com sucesso!\n",valor,contaDestino.getTitular());
+                    return true;
+                }
+            }
         return false;
     }
 }

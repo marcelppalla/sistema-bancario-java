@@ -9,10 +9,7 @@ class ContaPoupanca extends Conta{
     }
 
     public void renderJuros(float taxa){
-        if (valorValido(taxa)){
-            float saldo=(float)getSaldo();
-            saldo*=1+(taxa/100);
-            setSaldo(saldo);
-        }
+        float juros=getSaldo()*taxa/100;
+        depositar(juros);
     }
 }

@@ -1,11 +1,11 @@
 public abstract class Conta{
-    static private int nextId=1;
+    static private int nextId;
 
     private int id;
     private String titular;
     private float saldo;
 
-    public Conta(String titular,int saldo){
+    public Conta(String titular,float saldo){
         this.titular=titular;
         if (saldo>0)
             this.saldo=saldo;
@@ -19,10 +19,6 @@ public abstract class Conta{
 
     public String getTitular(){
         return titular;
-    }
-
-    public void setSaldo(float valor){
-        saldo=valor;
     }
 
     public float getSaldo(){
@@ -39,33 +35,31 @@ public abstract class Conta{
 
     @Override
     public String toString(){
-        return "ID: "+id+"\nTitular: "+titular+"\nSaldo: "+saldo;
+        return "ID: "+id+"\nTitular: "+titular+"\nSaldo: "+saldo+"\n";
     }
 
-    public boolean valorValido(float valor){
+    private boolean valorValido(float valor){
         if (valor<=0){
-            System.err.println("Valor negativo inválido!");
+            System.err.println("Valor inválido!");
             return false;
         }
         return true;
     }
 
-    public boolean depositar(int valor){
+    public boolean depositar(float valor){
         if (valorValido(valor)){
             saldo+=valor;
-            System.out.println("Depósito realizado!");
             return true;
         }
         return false;
     }
 
-    public boolean sacar(int valor){
+    public boolean sacar(float valor){
         if (valorValido(valor)){
             if (valor>saldo+getLimite())
                 System.err.println("Saldo insuficiente!");
             else {
                 saldo-=valor;
-                System.out.println("Saque realizado!");
                 return true;
             }
         }
