@@ -1,7 +1,7 @@
 class ContaCorrente extends Conta{
     private int limite;
 
-    public ContaCorrente(String titular,int saldo){
+    public ContaCorrente(String titular,float saldo){
         //chama construtor da super
         super(titular,saldo);
         limite=500;
